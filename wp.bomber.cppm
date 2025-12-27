@@ -1,39 +1,36 @@
-export module airwars:warplane.bomber; //warplane分区的子模块bomber的声明
+// Module
+// File: main.cpp   Version: 0.1.0   License: AGPLv3
+// Created:       2025-12-27 20:47:51
+// Description:creater gongqingtao 2024051604081
+//
+export module airwars:warplane.bomber;
 
+import :warplane;
 import std;
 using std::print;
 
-export class Bomber
-{
+export class Bomber : public Warplane {
+private:
+    int m_bombs;
+
 public:
     Bomber(int hp, int bombs);
-    ~Bomber();
-
-    void fly();
-    void attack();
-private:
-    int m_hitPoints;
-    int m_bombs;
+    ~Bomber() override;
+    void attack() const override;
 };
 
-
 Bomber::Bomber(int hp, int bombs)
-    :m_hitPoints{hp}, m_bombs{bombs}
+    : Warplane("bomber", hp), m_bombs(bombs)
 {
-    print("A bomber has been created. ");
-}
-
-void Bomber::fly()
-{
-    print("The warplane is flying...\n");
-}
-
-void Bomber::attack()
-{
-    print("A bomber is dropping bombs...\n");
+    print("A bomber has been created.\n");
 }
 
 Bomber::~Bomber()
 {
-    print("A bomber is crashing... ");
+    print("A bomber is crashing...\n");
+}
+
+void Bomber::attack() const
+{
+    print("A bomber is dropping bombs...\n");
 }

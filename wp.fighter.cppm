@@ -1,38 +1,36 @@
-export module airwars:warplane.fighter; //warplane分区的子模块fighter的声明
+// Module
+// File: main.cpp   Version: 0.1.0   License: AGPLv3
+// Created:       2025-12-27 20:47:51
+// Description:creater gongqingtao 2024051604081
+//
+export module airwars:warplane.fighter;
 
+import :warplane;
 import std;
 using std::print;
 
-export class Fighter
-{
+export class Fighter : public Warplane {
+private:
+    int m_missiles;
+
 public:
     Fighter(int hp, int missiles);
-    ~Fighter();
-
-    void fly();
-    void attack();
-private:
-    int m_hitPoints;
-    int m_missiles;
+    ~Fighter() override;
+    void attack() const override;
 };
 
 Fighter::Fighter(int hp, int missiles)
-    :m_hitPoints{hp}, m_missiles{missiles}
+    : Warplane("fighter", hp), m_missiles(missiles)
 {
-    print("A fighter has been created. ");
-}
-
-void Fighter::fly()
-{
-    print("The warplane is flying...\n");
-}
-
-void Fighter::attack()
-{
-    print("A fighter shoots and lanches missiles...\n");
+    print("A fighter has been created.\n");
 }
 
 Fighter::~Fighter()
 {
-    print("A fighter is crashing... ");
+    print("A fighter is crashing...\n");
+}
+
+void Fighter::attack() const
+{
+    print("A fighter shoots and launches missiles...\n");
 }

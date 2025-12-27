@@ -1,45 +1,24 @@
-import std;
+// Module
+// File: main.cpp   Version: 0.1.0   License: AGPLv3
+// Created:       2025-12-27 20:47:51
+// Description:creater gongqingtao 2024051604081
+//
 import airwars;
-
+import std;
 using std::print;
 
-int main()
-{
+int main() {
     Scene scene;
-    auto b = new Bomber(100, 20);
-    print("\n");
-    b->fly();
-    print("\n");
-    scene.addBomber(b);
 
-    auto f = new Fighter(100, 10);
-    print("\n");
-    f->fly();
-    print("\n");
-    scene.addFighter(f);
+    // 使用统一的addWarplane接口
+    scene.addWarplane(new Bomber(150, 10));
+    scene.addWarplane(new Fighter(120, 8));
+    scene.addWarplane(new StealthFighter(100, 6));
+    scene.addWarplane(new AntiSubmarine(200, 4));
 
-
-    auto sf = new StealthFighter(100, 10);
-    print("\n");
-    sf->fly();
-    print("\n");
-    scene.addStealthFighter(sf);
-
-    auto a = new AntiSubmarine(100, 30);
-    print("\n");
-    a->fly();
-    print("\n");
-    scene.addAntiSubmarine(a);
-
-    print("###scene.startBattle()\n");
+    print("\n--- Battle Starts ---\n");
     scene.startBattle();
-    print("\n");
-
-    delete b; print("\n");
-    delete f; print("\n");
-    delete sf; print("\n");
-    delete a; print("\n");
+    print("--- Battle Ends ---\n");
 
     return 0;
 }
-

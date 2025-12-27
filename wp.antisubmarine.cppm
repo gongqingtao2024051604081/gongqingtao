@@ -1,39 +1,36 @@
-export module airwars:warplane.antisubmarine; //warplane分区的子模块antisubmarine的声明
+// Module
+// File: main.cpp   Version: 0.1.0   License: AGPLv3
+// Created:       2025-12-27 20:47:51
+// Description:creater gongqingtao 2024051604081
+//
+export module airwars:warplane.antisubmarine;
 
+import :warplane;
 import std;
 using std::print;
 
-export class AntiSubmarine
-{
+export class AntiSubmarine : public Warplane {
+private:
+    int m_depthCharges;
+
 public:
     AntiSubmarine(int hp, int depthCharges);
-    ~AntiSubmarine();
-
-    void fly();
-    void attack();
-private:
-    int m_hitPoints;
-    int m_depthCharges;
+    ~AntiSubmarine() override;
+    void attack() const override;
 };
 
-
 AntiSubmarine::AntiSubmarine(int hp, int depthCharges)
-    :m_hitPoints{hp}, m_depthCharges{depthCharges}
+    : Warplane("anti-submarine aircraft", hp), m_depthCharges(depthCharges)
 {
-    print("An antiSubmarine has been created. ");
-}
-
-void AntiSubmarine::fly()
-{
-    print("The warplane is flying...\n");
-}
-
-void AntiSubmarine::attack()
-{
-    print("An antiSubmarine is dropping depthCharges...\n");
+    print("An anti-submarine aircraft has been created.\n");
 }
 
 AntiSubmarine::~AntiSubmarine()
 {
-    print("An antiSubmarine is crashing... ");
+    print("An anti-submarine aircraft is crashing...\n");
+}
+
+void AntiSubmarine::attack() const
+{
+    print("An anti-submarine aircraft is dropping depth charges...\n");
 }
