@@ -10,27 +10,27 @@ import std;
 using std::print;
 
 export class AntiSubmarine : public Warplane {
-private:
-    int m_depthCharges;
-
 public:
     AntiSubmarine(int hp, int depthCharges);
     ~AntiSubmarine() override;
+
     void attack() const override;
+
+private:
+    int m_depthCharges;
 };
 
+// 实现
 AntiSubmarine::AntiSubmarine(int hp, int depthCharges)
-    : Warplane("anti-submarine aircraft", hp), m_depthCharges(depthCharges)
+    : Warplane("antiSubmarine", hp), m_depthCharges(depthCharges)
 {
-    print("An anti-submarine aircraft has been created.\n");
+    print("An antiSubmarine has been created.\n");
 }
 
-AntiSubmarine::~AntiSubmarine()
-{
-    print("An anti-submarine aircraft is crashing...\n");
+AntiSubmarine::~AntiSubmarine() {
+    print("An antiSubmarine is crashing...\n");
 }
 
-void AntiSubmarine::attack() const
-{
-    print("An anti-submarine aircraft is dropping depth charges...\n");
+void AntiSubmarine::attack() const {
+    print("An antiSubmarine is dropping depth charges...\n");
 }

@@ -9,27 +9,29 @@ import std;
 using std::print;
 
 export class Warplane {
-protected:
-    int m_hitPoints;
-    std::string m_name;
-
 public:
-    Warplane(const std::string& name, int hp)
-        : m_name(name), m_hitPoints(hp)
-    {
-        print("Beginning to create an warplane...");
-    }
+    Warplane(const std::string& name, int hp);
+    virtual ~Warplane();
 
-    virtual ~Warplane() {
-        print("The aircraft crashed.\n");
-    }
-
-    virtual void fly() const {
-        print("The warplane is flying...\n");
-    }
-
+    void fly() const;
     virtual void attack() const = 0;
 
-    std::string getName() const { return m_name; }
-    int getHitPoints() const { return m_hitPoints; }
+private:
+    int m_hitPoints;
+    std::string m_name;
 };
+
+// 实现
+Warplane::Warplane(const std::string& name, int hp)
+    : m_name(name), m_hitPoints(hp)
+{
+    print("Beginning to create a warplane... ");
+}
+
+Warplane::~Warplane() {
+    print("The warplane crashed.\n");
+}
+
+void Warplane::fly() const {
+    print("The warplane is flying...\n");
+}

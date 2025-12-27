@@ -10,27 +10,27 @@ import std;
 using std::print;
 
 export class Bomber : public Warplane {
-private:
-    int m_bombs;
-
 public:
     Bomber(int hp, int bombs);
     ~Bomber() override;
+
     void attack() const override;
+
+private:
+    int m_bombs;
 };
 
+// 实现
 Bomber::Bomber(int hp, int bombs)
     : Warplane("bomber", hp), m_bombs(bombs)
 {
     print("A bomber has been created.\n");
 }
 
-Bomber::~Bomber()
-{
+Bomber::~Bomber() {
     print("A bomber is crashing...\n");
 }
 
-void Bomber::attack() const
-{
+void Bomber::attack() const {
     print("A bomber is dropping bombs...\n");
 }

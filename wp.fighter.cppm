@@ -10,27 +10,27 @@ import std;
 using std::print;
 
 export class Fighter : public Warplane {
-private:
-    int m_missiles;
-
 public:
     Fighter(int hp, int missiles);
     ~Fighter() override;
+
     void attack() const override;
+
+private:
+    int m_missiles;
 };
 
+// 实现
 Fighter::Fighter(int hp, int missiles)
     : Warplane("fighter", hp), m_missiles(missiles)
 {
     print("A fighter has been created.\n");
 }
 
-Fighter::~Fighter()
-{
+Fighter::~Fighter() {
     print("A fighter is crashing...\n");
 }
 
-void Fighter::attack() const
-{
+void Fighter::attack() const {
     print("A fighter shoots and launches missiles...\n");
 }

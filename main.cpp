@@ -10,15 +10,13 @@ using std::print;
 int main() {
     Scene scene;
 
-    // 使用统一的addWarplane接口
-    scene.addWarplane(new Bomber(150, 10));
-    scene.addWarplane(new Fighter(120, 8));
+    // 使用统一的addWarplane接口添加战机
+    scene.addWarplane(new Bomber(150, 8));
+    scene.addWarplane(new Fighter(120, 10));
     scene.addWarplane(new StealthFighter(100, 6));
-    scene.addWarplane(new AntiSubmarine(200, 4));
+    scene.addWarplane(new AntiSubmarine(180, 4));
 
-    print("\n--- Battle Starts ---\n");
     scene.startBattle();
-    print("--- Battle Ends ---\n");
 
     return 0;
 }
